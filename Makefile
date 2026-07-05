@@ -6,6 +6,6 @@ start: build
 	podman kube play mypod.yaml 
 
 stop:
-	podman pod stop -a
-	podman pod rm -a
+	podman pod stop mypod
+	podman pod rm -f mypod
 	podman rmi myapp

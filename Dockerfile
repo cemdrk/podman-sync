@@ -18,4 +18,4 @@ RUN chown -R appuser:appuser /app
 
 USER appuser
 
-CMD node --watch index.js
+CMD node index.js

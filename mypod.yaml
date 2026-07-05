@@ -1,19 +1,20 @@
-
 apiVersion: v1
 kind: Pod
 metadata:
   name: mypod
 spec:
   containers:
-  - name: mypodcontaineservice
+  - name: mypodcontainer
     image: localhost/myapp
+    command: ["node"]
+    args: ["--watch", "index.js"]
     ports:
     - containerPort: 3000
       hostPort: 8000
     volumeMounts:
     - name: src-sync
       mountPath: /app
-    - name: node-moduleservice 
+    - name: node-modules
       mountPath: /app/node_modules
   volumes:
   - name: src-sync
